@@ -647,10 +647,13 @@ footer .sites .i{color:var(--amber)}
       <h3>Ajánlatkérés</h3>
       <p class="sub" id="fSub"></p>
       <div class="frow">
-        <label>Név<input type="text" name="FNAME" autocomplete="name" required></label>
-        <label>Telefonszám<input type="tel" name="PHONE" autocomplete="tel" required></label>
+        <label>Vezetéknév<input type="text" name="LNAME" autocomplete="family-name" required></label>
+        <label>Keresztnév<input type="text" name="FNAME" autocomplete="given-name" required></label>
       </div>
-      <label>E-mail<input type="email" name="EMAIL" autocomplete="email" required></label>
+      <div class="frow">
+        <label>Telefonszám<input type="tel" name="PHONE" autocomplete="tel" required></label>
+        <label>E-mail<input type="email" name="EMAIL" autocomplete="email" required></label>
+      </div>
       <label class="chk"><input type="checkbox" name="GDPR" required><span>Hozzájárulok, hogy a Chemical-Seed Kft. az ajánlatkéréssel kapcsolatban felvegye velem a kapcsolatot. (<a href="https://chemicalseed.hu/adatvedelmi-tajekoztato" target="_blank" rel="noopener" style="color:var(--amber)">Adatkezelési tájékoztató</a>)</span></label>
       <div class="actions"><button class="btn" type="submit"><span data-i="mail"></span>Elküldöm</button><button class="btn ghost" type="button" id="fBack">Vissza</button></div>
     </form>
@@ -854,7 +857,7 @@ function openModal(d,from){
   document.querySelector('#form h3').textContent = p.gift?'Megrendelés':'Ajánlatkérés';
   document.getElementById('fSub').textContent = `${p.gift?'Megrendelés':'Ajánlat'}: ${p.name} (${d}. nap, ${p.price})${p.gift?' + ajándék: '+p.gift.name:''}`;
   wireInc(document.getElementById('fSub').textContent);
-  const rb=document.getElementById('reqBtn'); if(rb) rb.onclick=()=>{ modal.classList.add('form-on'); gc('door-'+pad(d)+'-form-open'); modal.querySelector('input[name=FNAME]').focus(); };
+  const rb=document.getElementById('reqBtn'); if(rb) rb.onclick=()=>{ modal.classList.add('form-on'); gc('door-'+pad(d)+'-form-open'); modal.querySelector('input[name=LNAME]').focus(); };
   const tt=document.getElementById('toToday'); if(tt) tt.onclick=()=>{ closeModal(); const t=document.querySelector('.door.today'); if(t){t.scrollIntoView({behavior:'smooth',block:'center'}); t.focus({preventScroll:true});} else toast('Ma nincs nyitható ajtó.'); };
   const call=modal.querySelector('[data-call]'); if(call) call.addEventListener('click',()=>gc('door-'+pad(d)+'-call'));
   form.reset(); form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
@@ -941,7 +944,7 @@ function openMerch(i,from){
   wireInc(`Kért termék: ${m.name} (${m.sku}, ${m.price})`);
   document.getElementById('addBtn').onclick=()=>{ if(msel.has(i)){ toggleSel(i); closeModal(); } else { toggleSel(i); closeModal(); toast('Hozzáadva. Válassz még termékeket, majd nyomd meg az „Ezeket kérem” gombot.'); } };
   document.getElementById('fSub').textContent = `Kért termék: ${m.name} (${m.sku}, ${m.price})`;
-  document.getElementById('reqBtn').onclick=()=>{ modal.classList.add('form-on'); gc('merch-'+m.sku.toLowerCase()+'-form-open'); modal.querySelector('input[name=FNAME]').focus(); };
+  document.getElementById('reqBtn').onclick=()=>{ modal.classList.add('form-on'); gc('merch-'+m.sku.toLowerCase()+'-form-open'); modal.querySelector('input[name=LNAME]').focus(); };
   modal.querySelector('[data-call]').addEventListener('click',()=>gc('merch-'+m.sku.toLowerCase()+'-call'));
   form.reset(); form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
   ov.classList.add('show'); document.body.style.overflow='hidden';
@@ -967,7 +970,7 @@ function openSel(from){
   document.getElementById('fSub').textContent = 'Kért termékek: '+ids.map(i=>MERCH[i].name+' ('+MERCH[i].sku+')').join(', ');
   wireInc(document.getElementById('fSub').textContent);
   modal.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ toggleSel(+b.dataset.rm); if(!msel.size){ closeModal(); } else openSel(lastFocus); });
-  document.getElementById('reqBtn').onclick=()=>{ modal.classList.add('form-on'); gc('merch-lista-form-open'); modal.querySelector('input[name=FNAME]').focus(); };
+  document.getElementById('reqBtn').onclick=()=>{ modal.classList.add('form-on'); gc('merch-lista-form-open'); modal.querySelector('input[name=LNAME]').focus(); };
   modal.querySelector('[data-call]').addEventListener('click',()=>gc('merch-lista-call'));
   form.reset(); form.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
   ov.classList.add('show'); document.body.style.overflow='hidden';
@@ -996,7 +999,7 @@ form.addEventListener('submit',e=>{
     // Mailchimp klasszikus beágyazott űrlap-küldés rejtett iframe-be
     const f=document.createElement('form'); f.method='POST'; f.action=CFG.MAILCHIMP_ACTION; f.target='mcFrame'; f.style.display='none';
     const add=(n,v)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i);};
-    add('FNAME',form.FNAME.value); add('EMAIL',form.EMAIL.value); add('PHONE',form.PHONE.value);
+    add('LNAME',form.LNAME.value); add('FNAME',form.FNAME.value); add('EMAIL',form.EMAIL.value); add('PHONE',form.PHONE.value);
     add(CFG.MC.gdprField,CFG.MC.gdprValue);
     add(CFG.MC.productField, parts.join(' | '));
     if(CFG.MC.tag) add('tags',CFG.MC.tag);
