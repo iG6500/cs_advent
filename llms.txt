@@ -7,11 +7,12 @@
 - Működés: naponta csak az aznapi ajtó nyitható; a korábbi napok ajánlatai megtekinthetők, de már nem igényelhetők; a következő ajtó éjfélkor (Europe/Budapest) nyílik.
 - Ajánlat-típusok: akciós nettó ár, mennyiségi kedvezmény, napi százalékos kedvezmény az összes aznap rendelt termékre (2 nap). Az árak nettó árak (+ ÁFA).
 - Érvényesség: az ajánlat az adott nap 23:59-ig érvényes.
-- Igénylés: ajánlatkérő űrlap vagy telefon.
+- Igénylés: űrlap vagy telefon (06 30 572 3319).
+- Merch: a naptár alatt karácsonyi JCB termékek (játékok, ruházat, ajándéktárgyak), nettó árakkal; több termék is kérhető egyszerre; készlet erejéig, 2026. december 31-ig, rendelésre érkező termék beérkezése 7–15 munkanap.
 - Márka: JCB (gyári alkatrészek).
 - Telephelyek (7): Debrecen (központ), Újhartyán, Békés, Jászfényszaru, Kaba, Kaposvár, Pápa.
 - Nyelv: magyar.
 
 ## Oldalak
-- [Adventi naptár](https://www.chemicalseed.hu/advent/): a napi ajtók és a gyakori kérdések
+- [Adventi naptár](https://www.akciochemicalseed.hu/): a napi ajtók és a gyakori kérdések
 - [Chemical-Seed](https://www.chemicalseed.hu/): cégbemutatkozás, gépek, alkatrészek
