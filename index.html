@@ -254,7 +254,7 @@
      "name": "Hol vehetem át az ajánlatot?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A Chemical-Seed 7 telephelyen várja az ügyfeleket: Debrecen, Újhartyán, Békés, Jászfényszaru, Kaba, Kaposvár és Pápa."
+      "text": "A Chemical-Seed 7 telephelyen várja az ügyfeleket: Debrecen (központ), Újhartyán, Békés, Jászfényszaru, Kaba, Kaposvár és Pápa."
      }
     }
    ]
@@ -584,7 +584,7 @@ footer .sites .i{color:var(--amber)}
     <div class="count" id="count" aria-live="off"></div>
   </div>
   <div class="grid" id="grid"></div>
-  <p class="note">Minden ajánlat csak a megjelölt napon érvényes. A korábbi napok ajánlatait megnézheted, de már nem tudod igényelni.</p>
+  <p class="note">Minden ajánlat csak a megjelölt napon érvényes. A korábbi napok ajánlatait megnézheted, de már nem tudod igényelni. Az alkatrészek és kiegészítők a készlet erejéig kaphatók.</p>
 </section>
 
 
@@ -667,8 +667,8 @@ const CFG = {
   DEMO: true,                 // ÉLESBEN: false  (elrejti a demo sávot, valós dátumot használ)
   DEMO_DAY: 13,               // demóban ennyi a "mai nap" (0 = indulás előtt, 25 = vége)
   YEAR: 2026,
-  PHONE_DISPLAY: '+36 00 000 0000',   // DUMMY – cserélni
-  PHONE_TEL: '+36000000000',
+  PHONE_DISPLAY: '06 30 572 3319',
+  PHONE_TEL: '+36305723319',
   MAILCHIMP_ACTION: '',       // Mailchimp űrlap action URL (üres = demó, nem küld)
   MC: { gdprField:'MMERGE11', gdprValue:'Igen', productField:'MMERGE21', commentField:'MMERGE22', tag:'' },
   GOATCOUNTER: 'https://cs-advent.goatcounter.com/count'             // pl. 'https://CHSEED.goatcounter.com/count' – éles módban töltődik be
@@ -678,27 +678,27 @@ const CFG = {
    type: 'ar' = akciós ár | '1+1' | 'szerviz'.  img: opcionális kép URL (4:3, 1200×900) */
 const IMG = 'img/';   // termékképek: img/<cikkszám, / helyett ->.jpg  (pl. 4003/2017 → img/4003-2017.jpg)
 const P = [
- /* 1*/ {t:'menny',icon:'drop',name:"Gépzsír kék",sku:'4003/2017',badge:'-13%',price:'1 990 Ft + ÁFA',old:'2 285 Ft',cond:"Minimum 2 db vásárlása esetén",img:'4003-2017.jpg',gift:{name:'CHSeed Naptár 2027',img:'gift-naptar-2027.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /* 1*/ {t:'menny',icon:'drop',name:"Gépzsír kék",sku:'4003/2017',badge:'-13%',price:'1 990 Ft + ÁFA',old:'2 285 Ft',cond:"Minimum 2 db vásárlása esetén",img:'4003-2017.jpg',gift:{name:'Chemical-Seed Naptár 2027',img:'gift-naptar-2027.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
  /* 2*/ {t:'ar',icon:'glass',name:"Első szélvédő",sku:'861/827/80225',badge:'-73%',price:'36 500 Ft + ÁFA',old:'135 000 Ft',img:'861-827-80225.jpg',},
  /* 3*/ {t:'ar',icon:'drop',name:"Féktisztító Mannol",sku:'896724-SCM',badge:'-32%',price:'750 Ft + ÁFA',old:'1 100 Ft',img:'896724-SCM.jpg',},
- /* 4*/ {t:'ar',icon:'glass',name:"Oldalsó szélvédő",sku:'861/827/80201',badge:'-27%',price:'27 900 Ft + ÁFA',old:'38 000 Ft',img:'861-827-80201.jpg',gift:{name:'CHSeed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /* 4*/ {t:'ar',icon:'glass',name:"Oldalsó szélvédő",sku:'861/827/80201',badge:'-27%',price:'27 900 Ft + ÁFA',old:'38 000 Ft',img:'861-827-80201.jpg',gift:{name:'Chemical-Seed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
  /* 5*/ {t:'sale',icon:'percent',name:'−5% kedvezmény minden mai rendelésre',badge:'-5%',price:'−5%',old:'',desc:'Csak ma leadott rendelésekre érvényes.'},
  /* 6*/ {t:'ar',icon:'lamp',brand:'JCB',name:"Ledes JCB Fényszóró szett (J-B)",sku:'SIM0027',badge:'-17%',price:'82 500 Ft + ÁFA',old:'99 000 Ft',img:'SIM0027.jpg',gift:{name:'JCB bögre (JCB2089)',img:'jcb2089.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
  /* 7*/ {t:'ar',icon:'wrench',name:"Vágóél alternatív",sku:'334/E8543ALT',badge:'-22%',price:'125 000 Ft + ÁFA',old:'160 000 Ft',img:'334-E8543ALT.jpg',},
- /* 8*/ {t:'ar',icon:'lamp',name:"Munkalámpa ovális jobb",sku:'700/50146',badge:'-21%',price:'15 900 Ft + ÁFA',old:'20 115 Ft',img:'700-50146.jpg',gift:{name:'CHSeed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
- /* 9*/ {t:'ar',icon:'lamp',name:"Munkalámpa ovális bal",sku:'700/50145',badge:'-21%',price:'15 900 Ft + ÁFA',old:'20 115 Ft',img:'700-50145.jpg',gift:{name:'CHSeed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /* 8*/ {t:'ar',icon:'lamp',name:"Munkalámpa ovális jobb",sku:'700/50146',badge:'-21%',price:'15 900 Ft + ÁFA',old:'20 115 Ft',img:'700-50146.jpg',gift:{name:'Chemical-Seed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /* 9*/ {t:'ar',icon:'lamp',name:"Munkalámpa ovális bal",sku:'700/50145',badge:'-21%',price:'15 900 Ft + ÁFA',old:'20 115 Ft',img:'700-50145.jpg',gift:{name:'Chemical-Seed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
  /*10*/ {t:'ar',icon:'drop',name:"Boom Tech Gém Wax 5Kg",sku:'4003/4005',badge:'-37%',price:'16 500 Ft + ÁFA',old:'26 380 Ft',img:'4003-4005.jpg',},
- /*11*/ {t:'ar',icon:'bolt',name:"Önindító",sku:'320/E9653',badge:'-17%',price:'99 500 Ft + ÁFA',old:'120 310 Ft',img:'320-E9653.jpg',gift:{name:'CHSeed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
- /*12*/ {t:'ar',icon:'wheel',name:"Felni",sku:'402/W7423',badge:'-10%',price:'99 500 Ft + ÁFA',old:'110 005 Ft',img:'402-W7423.jpg',},
- /*13*/ {t:'ar',icon:'gear',name:"Féltengely",sku:'861/914/89300',badge:'-12%',price:'125 000 Ft + ÁFA',old:'142 500 Ft',img:'861-914-89300.jpg',gift:{name:'CHSeed Naptár 2027',img:'gift-naptar-2027.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /*11*/ {t:'ar',icon:'bolt',name:"Önindító",sku:'320/E9653',badge:'-17%',price:'99 500 Ft + ÁFA',old:'120 310 Ft',img:'320-E9653.jpg',gift:{name:'Chemical-Seed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /*12*/ {t:'ar',icon:'wheel',name:"Felni",sku:'402/W7423',badge:'-10%',price:'99 500 Ft + ÁFA',old:'110 005 Ft',img:'402-W7423.jpg',cond:'24xDW14L'},
+ /*13*/ {t:'ar',icon:'gear',name:"Féltengely",sku:'861/914/89300',badge:'-12%',price:'125 000 Ft + ÁFA',old:'142 500 Ft',img:'861-914-89300.jpg',gift:{name:'Chemical-Seed Naptár 2027',img:'gift-naptar-2027.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
  /*14*/ {t:'ar',icon:'gear',name:"Vezetőgörgő",sku:'320/A8773',badge:'-22%',price:'13 500 Ft + ÁFA',old:'17 285 Ft',img:'320-A8773.jpg',},
- /*15*/ {t:'ar',icon:'gear',name:"Ékszíj",sku:'320/A8712',badge:'-23%',price:'13 500 Ft + ÁFA',old:'17 470 Ft',img:'320-A8712.jpg',gift:{name:'CHSeed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /*15*/ {t:'ar',icon:'gear',name:"Ékszíj",sku:'320/A8712',badge:'-23%',price:'13 500 Ft + ÁFA',old:'17 470 Ft',img:'320-A8712.jpg',gift:{name:'Chemical-Seed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
  /*16*/ {t:'ar',icon:'wrench',name:"Csapszeg",sku:'911/22800',badge:'-21%',price:'8 990 Ft + ÁFA',old:'11 310 Ft',img:'911-22800.jpg',},
- /*17*/ {t:'ar',icon:'wrench',name:"Fék dugattyú tömítés hosszú",sku:'813/50012',badge:'-21%',price:'4 790 Ft + ÁFA',old:'6 085 Ft',img:'813-50012.jpg',gift:{name:'CHSeed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /*17*/ {t:'ar',icon:'wrench',name:"Fék dugattyú tömítés hosszú",sku:'813/50012',badge:'-21%',price:'4 790 Ft + ÁFA',old:'6 085 Ft',img:'813-50012.jpg',gift:{name:'Chemical-Seed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
  /*18*/ {t:'sale',icon:'percent',name:'−10% kedvezmény minden mai rendelésre',badge:'-10%',price:'−10%',old:'',desc:'Csak ma leadott rendelésekre érvényes.'},
- /*19*/ {t:'ar',icon:'gear',name:"Feszítőcsapágy",sku:'320/A8586',badge:'-23%',price:'29 990 Ft + ÁFA',old:'39 125 Ft',img:'320-A8586.jpg',gift:{name:'CHSeed Naptár 2027',img:'gift-naptar-2027.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /*19*/ {t:'ar',icon:'gear',name:"Feszítőcsapágy",sku:'320/A8586',badge:'-23%',price:'29 990 Ft + ÁFA',old:'39 125 Ft',img:'320-A8586.jpg',gift:{name:'Chemical-Seed Naptár 2027',img:'gift-naptar-2027.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
  /*20*/ {t:'ar',icon:'drop',name:"Fagyálló koncentrátum 5L",sku:'4006/1801',badge:'-20%',price:'9 950 Ft + ÁFA',old:'12 375 Ft',img:'4006-1801.jpg',},
- /*21*/ {t:'ar',icon:'drop',name:"Téli szélvédőmosó 5 l",sku:'JP002-005-JPL',badge:'-16%',price:'1 533 Ft + ÁFA',old:'1 825 Ft',img:'JP002-005-JPL.jpg',gift:{name:'CHSeed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
+ /*21*/ {t:'ar',icon:'drop',name:"Téli szélvédőmosó 5 l",sku:'JP002-005-JPL',badge:'-16%',price:'1 533 Ft + ÁFA',old:'1 825 Ft',img:'JP002-005-JPL.jpg',gift:{name:'Chemical-Seed ajándékcsomag',pkg:true,img:'gift-csomag.jpg',note:'A megrendelés mellé, amíg a készlet tart.'}},
  /*22*/ {t:'menny',icon:'drop',name:"Adblue 10 l",sku:'4007/1009',badge:'2 db: -15%',price:'4 500 Ft + ÁFA',old:'4 690 Ft',cond:"2 db vásárlása esetén 3 995 Ft/db + ÁFA",img:'4007-1009.jpg',},
  /*23*/ {t:'ar',icon:'bolt',name:"Ablakmosó motor",sku:'714/20600',badge:'-25%',price:'17 500 Ft + ÁFA',old:'23 300 Ft',img:'714-20600.jpg',},
  /*24*/ {t:'ar',icon:'battery',name:"Akkumulátor nagy",sku:'729/10629',badge:'-21%',price:'115 000 Ft + ÁFA',old:'145 690 Ft',img:'729-10629.jpg',gift:{name:'JCB téli sapka, fekete (JCB1848)',img:'jcb1848.jpg',note:'A megrendelés mellé, amíg a készlet tart.'},grand:true},
@@ -843,7 +843,7 @@ function openModal(d,from){
     ${p.desc?`<p class="d">${p.desc}</p>`:''}${p.sku?`<p class="sku">Cikkszám: ${p.sku}</p>`:''}
     ${p.t==='sale'?'':`<div class="price"><span class="new">${p.price}</span>${p.old?`<span class="oldw"><span class="old">${p.old}</span> <span class="lp">listaár</span></span>`:''}</div>`}
     ${p.cond?`<div class="valid" style="color:#ffe39a;font-weight:700">${svg('check')}<span>${p.cond}</span></div>`:''}
-    ${past?'':`<div class="valid">${svg('calendar')}<span>Csak ma érvényes, 23:59-ig.</span></div>`}
+    ${past?'':`<div class="valid">${svg('calendar')}<span>Csak ma érvényes, 23:59-ig.</span></div><div class="valid">${svg('check')}<span>Az alkatrészek és kiegészítők a készlet erejéig kaphatók.</span></div>`}
     ${p.gift?`<div class="giftcard"><span class="gi">${svg('gift')}${p.gift.img?`<img src="${imgSrc(p.gift)}" alt="" onerror="this.remove()">`:''}</span><div><b>+ Ajándék</b><span>${p.gift.name}${p.gift.pkg?'*':''}</span>${past?'':`<small>${p.gift.note}</small>`}${p.gift.pkg?`<small class="fn">* Az ajándékcsomag tartalma: ${GIFT_PKG}</small>`:''}</div></div>`:''}
     ${past?`<div class="expired">${svg('lock')}<span>Ez az ajánlat december ${d}-én lejárt.</span></div>
            ${today()>=1&&today()<=24?`<div class="actions"><button class="btn" type="button" id="toToday">Ugrás a mai ajtóhoz</button></div>`:''}`
